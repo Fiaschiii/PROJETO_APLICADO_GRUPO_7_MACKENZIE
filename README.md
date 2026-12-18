@@ -4,7 +4,7 @@ Repositório oficial do Projeto Aplicado desenvolvido para a disciplina, utiliza
 
 > ✅ **Status atual: projeto concluído.** As Etapas 1, 2 e 3 estão reunidas em um documento único final, com a análise revisada e as conclusões: [relatorio_final_mackenzie.pdf](docs/relatorio_final_mackenzie.pdf).
 
-🎥 **Vídeo de apresentação (YouTube):** https://www.youtube.com/watch?v=fv7V26m_ld0
+🎥 **Vídeo de apresentação (YouTube):** https://www.youtube.com/watch?v=oYuyufgUkcc
 
 ---
 
@@ -44,7 +44,7 @@ O **SIGA (Sistema de Informações de Geração da ANEEL)** reúne o cadastro do
 | Etapa 2 | Relatório consolidado (Etapas 1 + 2): glossário, dicionário de dados, análise exploratória (EDA) e cronograma | [relatorio_etapa1_etapa2_mackenzie.pdf](docs/relatorio_etapa1_etapa2_mackenzie.pdf) |
 | Etapa 3 | Storytelling com dados: cinco indicadores visuais e propostas de ação para a ANEEL | [relatorio_etapa3_mackenzie.pdf](docs/relatorio_etapa3_mackenzie.pdf) |
 | Relatório final | Documento único com as Etapas 1, 2 e 3 revisadas, respostas às três perguntas, propostas para a ANEEL e conclusões | [relatorio_final_mackenzie.pdf](docs/relatorio_final_mackenzie.pdf) |
-| Vídeo | Apresentação do projeto em vídeo e roteiro da narração | [Vídeo no YouTube](https://www.youtube.com/watch?v=fv7V26m_ld0) · [roteiro_video.pdf](docs/roteiro_video.pdf) |
+| Vídeo | Apresentação do projeto em vídeo e roteiro da narração | [Vídeo no YouTube](https://www.youtube.com/watch?v=oYuyufgUkcc) · [roteiro_video.pdf](docs/roteiro_video.pdf) |
 
 ---
 
