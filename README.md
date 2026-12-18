@@ -2,7 +2,9 @@
 
 Repositório oficial do Projeto Aplicado desenvolvido para a disciplina, utilizando dados abertos da **Agência Nacional de Energia Elétrica (ANEEL)**.
 
-> ✅ **Status atual: Etapa 3 concluída.** Este projeto é desenvolvido em múltiplas etapas ao longo do semestre. O conteúdo deste repositório é atualizado progressivamente conforme novas fases são entregues.
+> ✅ **Status atual: projeto concluído.** As Etapas 1, 2 e 3 estão reunidas em um documento único final, com a análise revisada e as conclusões: [relatorio_final_mackenzie.pdf](docs/relatorio_final_mackenzie.pdf).
+
+🎥 **Vídeo de apresentação (YouTube):** https://www.youtube.com/watch?v=fv7V26m_ld0
 
 ---
 
@@ -28,7 +30,7 @@ O **SIGA (Sistema de Informações de Geração da ANEEL)** reúne o cadastro do
 
 - **Versão utilizada:** baixada em outubro de 2026 (mantida "congelada" em `data/` para reprodutibilidade)
 - **Tamanho:** 25.045 registros × 23 colunas
-- **Sensibilidade:** dados públicos de empreendimentos (pessoa jurídica), sem dados pessoais sensíveis
+- **Sensibilidade:** dados públicos, sem dados pessoais sensíveis. O campo de nome do empreendimento traz nomes de pessoas físicas nos sistemas solares de pequeno porte do Pará; a análise é agregada e não exibe nomes (ver seção 6.2 do relatório final)
 
 📎 Fonte oficial: [dadosabertos.aneel.gov.br](https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel)
 
@@ -41,16 +43,18 @@ O **SIGA (Sistema de Informações de Geração da ANEEL)** reúne o cadastro do
 | Etapa 1 | Proposta: empresa, contexto do estudo, objetivos, ODS e metadados | [relatorio_etapa1_proposta.pdf](docs/relatorio_etapa1_proposta.pdf) |
 | Etapa 2 | Relatório consolidado (Etapas 1 + 2): glossário, dicionário de dados, análise exploratória (EDA) e cronograma | [relatorio_etapa1_etapa2_mackenzie.pdf](docs/relatorio_etapa1_etapa2_mackenzie.pdf) |
 | Etapa 3 | Storytelling com dados: cinco indicadores visuais e propostas de ação para a ANEEL | [relatorio_etapa3_mackenzie.pdf](docs/relatorio_etapa3_mackenzie.pdf) |
+| Relatório final | Documento único com as Etapas 1, 2 e 3 revisadas, respostas às três perguntas, propostas para a ANEEL e conclusões | [relatorio_final_mackenzie.pdf](docs/relatorio_final_mackenzie.pdf) |
+| Vídeo | Apresentação do projeto em vídeo e roteiro da narração | [Vídeo no YouTube](https://www.youtube.com/watch?v=fv7V26m_ld0) · [roteiro_video.pdf](docs/roteiro_video.pdf) |
 
 ---
 
-## 📊 Principais resultados até aqui
+## 📊 Principais resultados
 
-- **Matriz majoritariamente renovável:** 90,6% das usinas e 84,7% da potência instalada vêm de fontes renováveis.
+- **Matriz majoritariamente renovável:** 90,6% das usinas e 84,7% da potência fiscalizada vêm de fontes renováveis. O indicador de quantidade depende de 15.987 sistemas solares de até 5 kW; sem eles, as renováveis são 65,6% das usinas em operação.
 - **Quantidade ≠ potência:** a fonte solar soma 75,7% das usinas cadastradas (18.962), mas o potencial hidráulico concentra cerca de 110.000 MW, quase metade da potência fiscalizada do país.
-- **Concentração geográfica:** o Pará reúne 13.204 registros (52,7% do total), quase todos de pequenas usinas solares, ponto que a equipe propõe auditar.
-- **Expansão em ondas:** a potência que entra em operação cresce de forma acentuada a partir de 2010, com picos ligados a projetos eólicos e solares.
-- **Outliers estruturais:** pela regra do IQR, 22,4% das usinas aparecem como outliers, reflexo da mistura entre sistemas muito pequenos e grandes hidrelétricas, e não de erros na base.
+- **Concentração geográfica:** 93,3% da potência eólica está no Nordeste. O Pará reúne 13.204 registros (52,7% do total), quase todos sistemas solares de até 3 kW em nome da distribuidora, compatíveis com sistemas individuais isolados; em potência, o estado é 95% hídrico.
+- **Eólica e solar em expansão:** juntas, foram de 0,8% para 26,6% da potência acumulada entre 2010 e 2026. O pico de 2016 é hídrico (Belo Monte), e a hídrica quase parou de crescer depois dele.
+- **Outliers estruturais:** pela regra do IQR aplicada à base inteira, 22,4% das usinas aparecem como outliers. Com uma regra por tipo de usina o número cai para 9,9%, e para 2,2% em escala logarítmica com a solar separada por porte.
 
 ---
 
@@ -61,12 +65,15 @@ PROJETO_APLICADO_GRUPO_7_MACKENZIE/
 ├── data/
 │   └── siga-empreendimentos-geracao.csv     # dataset SIGA (versão de out/2026)
 ├── docs/
+│   ├── relatorio_final_mackenzie.pdf        # relatório final (Etapas 1, 2 e 3)
 │   ├── relatorio_etapa1_proposta.pdf        # Etapa 1
 │   ├── relatorio_etapa1_etapa2_mackenzie.pdf # Etapas 1 + 2
-│   └── relatorio_etapa3_mackenzie.pdf       # Etapa 3
+│   ├── relatorio_etapa3_mackenzie.pdf       # Etapa 3
+│   └── roteiro_video.pdf                    # roteiro do vídeo de apresentação
 ├── src/
 │   ├── eda_siga.py                          # script de análise exploratória
 │   └── graficos/                            # gráficos gerados (PNG)
+├── Projeto Aplicado.mp4                     # vídeo de apresentação (também no YouTube)
 └── README.md
 ```
 
@@ -84,12 +91,18 @@ cd PROJETO_APLICADO_GRUPO_7_MACKENZIE
 # 2. Instalar as dependências
 pip install pandas numpy matplotlib seaborn
 
-# 3. Executar o script a partir da pasta src/
-cd src
-python eda_siga.py
+# 3. Executar o script a partir da raiz do repositório
+python src/eda_siga.py
 ```
 
-O script imprime as estatísticas descritivas no terminal e salva os seis gráficos em `src/graficos/`.
+O script localiza sozinho o arquivo em `data/`, então também funciona se for executado de dentro de `src/`. Ele imprime as estatísticas no terminal e salva onze gráficos em `src/graficos/`:
+
+| Gráficos | Conteúdo |
+|---|---|
+| `01` a `06` | Análise exploratória: usinas e potência por fonte, estados, evolução temporal, boxplot e correlação |
+| `07` e `08` | Pergunta 2: eólica e solar em comparação com hídrica e térmica, por ano e no acumulado |
+| `09` | Pergunta 3: participação de cada fonte por estado, em quantidade de usinas e em potência |
+| `10` e `11` | Outliers: distribuição da potência por tipo de usina e efeito de segmentar a regra do IQR |
 
 ---
 
